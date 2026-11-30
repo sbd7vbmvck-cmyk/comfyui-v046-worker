@@ -13,6 +13,7 @@ RUN git clone --depth 1 https://github.com/silveroxides/ComfyUI-UtilsCollection.
 #    (Keep transformers<5 and huggingface-hub<1.0 pinned so unpinned huggingface_hub doesn't break startup)
 RUN uv pip install -r /comfyui/requirements.txt \
     && uv pip install -r /comfyui/custom_nodes/ComfyUI-UtilsCollection/requirements.txt \
+    && uv pip install matplotlib \
     && uv pip install "transformers>=4.50.3,<5" "huggingface-hub<1.0"
 
 # 4. Expand extra_model_paths.yaml so Network Volume finds modern encoders, diffusion_models & LoRAs
